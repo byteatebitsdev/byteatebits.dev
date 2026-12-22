@@ -30,6 +30,10 @@ You don't need to touch code for most changes:
 - **Lego set:** add an entry to `site/src/data/lego.json`; put the photo in `site/public/lego/`.
 - **Resume:** put your PDF at `site/public/resume/resume.pdf` and edit `site/src/pages/portfolio.astro`.
 
+**Show or hide a whole section:** set `homelab` or `lego` to `true` or `false` in
+`site/src/sections.json`. Hidden sections keep their files in `site/src/sections/` but are not built,
+linked from the menu or homepage, or uploaded.
+
 Preview locally:
 
 ```bash

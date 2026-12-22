@@ -1,10 +1,12 @@
 ---
+import sections from '../sections.json';
+
 const links = [
   { href: '/portfolio/', label: 'Portfolio' },
-  { href: '/homelab/', label: 'Homelab' },
-  { href: '/lego/', label: 'Lego' },
+  { href: '/homelab/', label: 'Homelab', show: sections.homelab },
+  { href: '/lego/', label: 'Lego', show: sections.lego },
   { href: '/f1/', label: 'F1', soon: true },
-];
+].filter((l) => l.show !== false);
 const path = Astro.url.pathname;
 ---
 <header>
