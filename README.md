@@ -44,6 +44,15 @@ npm run dev     # open http://localhost:4321
 
 ## Deploying
 
+From your Windows computer, after saving or pulling your changes, run this in PowerShell:
+
+```powershell
+& "$HOME\byteatebits.dev\deploy.ps1"
+```
+
+It signs in to AWS if needed, builds the site and deploys it, and stops with a message if a step fails.
+
+
 After the one-time setup in [docs/SETUP.md](docs/SETUP.md), merging a pull request into `main` builds the
 site and deploys it automatically. Until then, the deploy workflow skips itself.
 
