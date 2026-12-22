@@ -108,6 +108,7 @@ const posts = (enabled.homelab ? await getCollection('homelab', ({ data }) => !d
     <h2>Contact</h2>
     <div class="contact">
       {contact.email && <a class="btn" href={`mailto:${contact.email}`}>Email</a>}
+      {contact.phone && <a class="btn" href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>}
       {contact.linkedin && <a class="btn" href={contact.linkedin}>LinkedIn</a>}
       {contact.github && <a class="btn ghost" href={contact.github}>GitHub</a>}
     </div>
