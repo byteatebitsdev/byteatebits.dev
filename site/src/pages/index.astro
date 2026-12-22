@@ -1,59 +1,25 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import enabled from '../sections.json';
-
-const posts = (enabled.homelab ? await getCollection('homelab', ({ data }) => !data.draft) : [])
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
-
-const sections = [
-  { href: '/portfolio/', title: 'Portfolio', text: 'Resume and projects.' },
-  { href: '/homelab/', title: 'Homelab', text: 'NAS, Raspberry Pi and other things running at home.', show: enabled.homelab },
-  { href: '/lego/', title: 'Lego', text: 'My collection, with photos and notes on each build.', show: enabled.lego },
-].filter((s) => s.show !== false);
+import { profile } from '../data/profile';
 ---
-<Base title="Home">
+<Base title="Home" description={`${profile.name}: ${profile.headline}. ${profile.location}.`}>
   <section class="hero">
     <p class="mono muted">$ whoami</p>
-    <h1>Hi, I'm George Thomas.</h1>
-    <p class="lead muted">This site runs on <span class="accent">AWS</span>, and I'll add projects here as I build them.</p>
+    <h1>Hi, I'm {profile.name}.</h1>
+    <p class="headline">{profile.headline} · {profile.location}</p>
+    <p class="lead muted">{profile.intro}</p>
+    <p class="cta">
+      <a class="btn" href="/portfolio/">View my portfolio</a>
+    </p>
   </section>
-
-  <section>
-    <h2>Explore</h2>
-    <div class="grid">
-      {sections.map((s) => (
-        <a class="card" href={s.href}>
-          <h3>{s.title}</h3>
-          <p class="muted">{s.text}</p>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  {posts.length > 0 && (
-    <section>
-      <h2>Latest from the homelab</h2>
-      <ul class="posts">
-        {posts.map((p) => (
-          <li>
-            <a href={`/homelab/${p.id}/`}>{p.data.title}</a>
-            <span class="muted"> · {p.data.summary}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
-
 </Base>
 
 <style>
-  .hero { padding: 3rem 0 2rem; }
-  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: .25rem 0 1rem; }
+  .hero { min-height: 60vh; display: flex; flex-direction: column; justify-content: center; padding: 3rem 0; }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: .25rem 0 .5rem; }
+  .headline { font-size: 1.25rem; color: var(--accent); margin: 0 0 1rem; }
   .lead { font-size: 1.15rem; max-width: 40rem; }
-  .accent { color: var(--accent); }
-  section { margin-top: 2.5rem; }
-  .posts { padding-left: 1.1rem; }
-  .card h3 { margin: .5rem 0 .25rem; }
+  .cta { margin-top: 1.5rem; }
+  .btn { display: inline-block; padding: .6rem 1.2rem; border-radius: 999px; background: var(--accent); color: #0b1120; font-weight: 600; }
+  .btn:hover { text-decoration: none; filter: brightness(1.1); }
 </style>
