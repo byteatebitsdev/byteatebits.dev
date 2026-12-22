@@ -2,24 +2,21 @@
 import sections from '../sections.json';
 
 const links = [
-  { href: '/portfolio/', label: 'Portfolio' },
+  { href: '/#about', label: 'About' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#skills', label: 'Skills' },
+  { href: '/#education', label: 'Education' },
+  { href: '/#contact', label: 'Contact' },
   { href: '/homelab/', label: 'Homelab', show: sections.homelab },
   { href: '/lego/', label: 'Lego', show: sections.lego },
-  { href: '/f1/', label: 'F1', soon: true, show: sections.f1 },
+  { href: '/f1/', label: 'F1', show: sections.f1 },
 ].filter((l) => l.show !== false);
-const path = Astro.url.pathname;
 ---
 <header>
   <nav>
     <a class="brand mono" href="/">byte<span>ate</span>bits</a>
     <ul>
-      {links.map((l) => (
-        <li>
-          <a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>
-            {l.label}{l.soon && <sup class="soon">soon</sup>}
-          </a>
-        </li>
-      ))}
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
     </ul>
   </nav>
 </header>
@@ -29,8 +26,7 @@ const path = Astro.url.pathname;
   nav { max-width: var(--max); margin: 0 auto; padding: .9rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
   .brand { font-weight: 700; font-size: 1.1rem; color: var(--text); }
   .brand span { color: var(--accent); }
-  ul { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; }
+  ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.1rem; margin: 0; padding: 0; }
   ul a { color: var(--muted); }
-  ul a[aria-current='page'], ul a:hover { color: var(--text); text-decoration: none; }
-  .soon { font-size: .6rem; color: var(--accent-2); margin-left: .15rem; }
+  ul a:hover { color: var(--text); text-decoration: none; }
 </style>
