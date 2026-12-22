@@ -6,7 +6,7 @@ interface Props {
   title: string;
   description?: string;
 }
-const { title, description = 'Portfolio, homelab, F1 and Lego projects by George.' } = Astro.props;
+const { title, description = "George's portfolio: cloud and AWS projects." } = Astro.props;
 const fullTitle = title === 'Home' ? 'byteatebits.dev' : `${title} | byteatebits.dev`;
 ---
 <!doctype html>

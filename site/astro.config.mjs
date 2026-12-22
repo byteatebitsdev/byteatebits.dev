@@ -14,6 +14,9 @@ const optionalSections = {
         injectRoute({ pattern: '/homelab', entrypoint: './src/sections/homelab/index.astro' });
         injectRoute({ pattern: '/homelab/[slug]', entrypoint: './src/sections/homelab/[slug].astro' });
       }
+      if (sections.f1) {
+        injectRoute({ pattern: '/f1', entrypoint: './src/sections/f1.astro' });
+      }
       if (sections.lego) {
         injectRoute({ pattern: '/lego', entrypoint: './src/sections/lego.astro' });
       }
