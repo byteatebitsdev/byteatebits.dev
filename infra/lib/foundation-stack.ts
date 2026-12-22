@@ -7,7 +7,7 @@ export interface FoundationStackProps extends cdk.StackProps {
   /** owner/repo allowed to deploy, e.g. byteatebitsdev/byteatebits.dev */
   githubRepo: string;
   monthlyBudgetUsd: number;
-  /** Where budget alerts go. If omitted, the budget is skipped (with a warning). */
+  /** Where budget alerts go: one address, or several separated by commas (up to 10). If omitted, the budget is skipped. */
   alertEmail?: string;
   /** Set if this AWS account already has the GitHub OIDC provider (only one is allowed per account). */
   existingGithubOidcProviderArn?: string;
@@ -16,6 +16,7 @@ export interface FoundationStackProps extends cdk.StackProps {
 /**
  * Account-level guardrails. Deploy this one from your own computer first:
  *   npx cdk deploy ByteatebitsFoundation -c alertEmail=you@example.com
+ *   (two addresses: -c alertEmail="a@example.com,b@example.com")
  */
 export class FoundationStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props: FoundationStackProps) {
@@ -24,7 +25,11 @@ export class FoundationStack extends cdk.Stack {
     // --- Monthly budget with email alerts -------------------------------------------------
     if (props.alertEmail) {
       const ceiling = props.monthlyBudgetUsd;
-      const subscribers = [{ subscriptionType: 'EMAIL', address: props.alertEmail }];
+      const subscribers = props.alertEmail
+        .split(',')
+        .map((address) => address.trim())
+        .filter(Boolean)
+        .map((address) => ({ subscriptionType: 'EMAIL', address }));
       const alert = (amount: number, notificationType: 'ACTUAL' | 'FORECASTED') => ({
         notification: {
           notificationType,

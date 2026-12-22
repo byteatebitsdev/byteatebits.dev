@@ -32,6 +32,9 @@ npx cdk bootstrap aws://<your-12-digit-account-id>/us-east-1
 npx cdk deploy ByteatebitsFoundation -c alertEmail=<your email>
 ```
 
+For two addresses, separate them with a comma inside quotes:
+`-c alertEmail="first@example.com,second@example.com"`.
+
 Note the `GithubDeployRoleArn` output. If this fails with "provider already exists", your account already
 has GitHub's OIDC provider; rerun with `-c githubOidcProviderArn=<its ARN from IAM > Identity providers>`.
 
