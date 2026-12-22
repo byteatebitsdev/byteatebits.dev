@@ -8,7 +8,7 @@ const posts = (enabled.homelab ? await getCollection('homelab', ({ data }) => !d
   .slice(0, 3);
 
 const sections = [
-  { href: '/portfolio/', title: 'Portfolio', text: 'Resume, skills and the projects behind them.' },
+  { href: '/portfolio/', title: 'Portfolio', text: 'Resume and projects.' },
   { href: '/homelab/', title: 'Homelab', text: 'NAS, Raspberry Pi and other things running at home.', show: enabled.homelab },
   { href: '/lego/', title: 'Lego', text: 'My collection, with photos and notes on each build.', show: enabled.lego },
 ].filter((s) => s.show !== false);
