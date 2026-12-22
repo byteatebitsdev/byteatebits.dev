@@ -1,0 +1,147 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import enabled from '../sections.json';
+import {
+  profile, contact, experience, skills, education, certifications, training, community, projects,
+} from '../data/profile';
+
+const posts = (enabled.homelab ? await getCollection('homelab', ({ data }) => !data.draft) : [])
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+<Base title="Portfolio" description={`${profile.name}: resume, experience, skills and certifications.`}>
+  <header class="page-head">
+    <h1>Portfolio</h1>
+    <p class="muted">{profile.name} · {profile.headline} · {profile.location}</p>
+    <nav class="jump">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    {profile.about.map((p) => <p>{p}</p>)}
+    <p class="muted">Languages: {profile.languages.join(', ')}</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      {projects.map((p) => (
+        <a class="card" href={p.href}>
+          <h3>{p.name}</h3>
+          <p class="muted">{p.text}</p>
+          <p>{p.tags.map((t) => <span class="tag">{t}</span>)}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <ol class="timeline">
+      {experience.map((job) => (
+        <li>
+          <div class="when mono">{job.dates}</div>
+          <div class="card">
+            <h3>{job.roles[0]}</h3>
+            <p class="org">{job.org}{job.note && <span class="muted"> · {job.note}</span>}</p>
+            {job.roles.length > 1 && <p class="muted small">Earlier: {job.roles.slice(1).join(', ')}</p>}
+            <ul>{job.points.map((pt) => <li>{pt}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="grid">
+      {skills.map((s) => (
+        <div class="card">
+          <h3>{s.group}</h3>
+          <p>{s.items.map((i) => <span class="tag">{i}</span>)}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education and certifications</h2>
+    <div class="two">
+      <div>
+        <h3>Education</h3>
+        <ul class="plain">
+          {education.map((e) => (
+            <li><strong>{e.name}</strong><br /><span class="muted">{[e.org, e.year].filter(Boolean).join(' · ')}</span></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3>Certifications</h3>
+        <ul class="plain">
+          {certifications.map((c) => (
+            <li>{c.name}{c.status && <span class="tag soon">{c.status}</span>}</li>
+          ))}
+        </ul>
+        <h3>Training</h3>
+        <ul class="plain">{training.map((t) => <li>{t}</li>)}</ul>
+        <h3>Community</h3>
+        <ul class="plain">{community.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section>
+      <h2>Latest from the homelab</h2>
+      <ul>
+        {posts.map((p) => (
+          <li><a href={`/homelab/${p.id}/`}>{p.data.title}</a><span class="muted"> · {p.data.summary}</span></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact">
+      {contact.email && <a class="btn" href={`mailto:${contact.email}`}>Email</a>}
+      {contact.linkedin && <a class="btn" href={contact.linkedin}>LinkedIn</a>}
+      {contact.github && <a class="btn ghost" href={contact.github}>GitHub</a>}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-head { padding: 2.5rem 0 0; }
+  .page-head h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 .25rem; }
+  .jump { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1rem; }
+  .jump a { color: var(--muted); }
+  .page-head + section { margin-top: 2.5rem; }
+  .btn { display: inline-block; padding: .55rem 1.1rem; border-radius: 999px; background: var(--accent); color: #0b1120; font-weight: 600; }
+  .btn:hover { text-decoration: none; filter: brightness(1.1); }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  section { margin-top: 3.5rem; scroll-margin-top: 4.5rem; }
+  section > p { max-width: 46rem; }
+  h2 { font-size: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: .5rem; }
+  h3 { margin: .25rem 0 .4rem; font-size: 1.1rem; }
+  .tag { margin: 0 .35rem .35rem 0; }
+  .tag.soon { margin-left: .5rem; }
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline > li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+  .when { color: var(--muted); padding-top: 1.3rem; }
+  .org { margin: 0 0 .25rem; font-weight: 600; }
+  .small { font-size: .9rem; margin: 0 0 .5rem; }
+  .card ul { padding-left: 1.1rem; margin: .5rem 0 0; }
+  .card li { margin-bottom: .3rem; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .plain { list-style: none; padding: 0; }
+  .plain li { margin-bottom: .75rem; }
+  .contact { display: flex; gap: .75rem; flex-wrap: wrap; }
+  @media (max-width: 640px) {
+    .timeline > li, .two { grid-template-columns: 1fr; }
+    .when { padding-top: 0; }
+  }
+</style>

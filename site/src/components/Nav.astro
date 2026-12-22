@@ -2,21 +2,21 @@
 import sections from '../sections.json';
 
 const links = [
-  { href: '/#about', label: 'About' },
-  { href: '/#experience', label: 'Experience' },
-  { href: '/#skills', label: 'Skills' },
-  { href: '/#education', label: 'Education' },
-  { href: '/#contact', label: 'Contact' },
+  { href: '/', label: 'Home' },
+  { href: '/portfolio/', label: 'Portfolio' },
   { href: '/homelab/', label: 'Homelab', show: sections.homelab },
   { href: '/lego/', label: 'Lego', show: sections.lego },
   { href: '/f1/', label: 'F1', show: sections.f1 },
 ].filter((l) => l.show !== false);
+const path = Astro.url.pathname;
 ---
 <header>
   <nav>
     <a class="brand mono" href="/">byte<span>ate</span>bits</a>
     <ul>
-      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      {links.map((l) => (
+        <li><a href={l.href} aria-current={(l.href === '/' ? path === '/' : path.startsWith(l.href)) ? 'page' : undefined}>{l.label}</a></li>
+      ))}
     </ul>
   </nav>
 </header>
@@ -28,5 +28,5 @@ const links = [
   .brand span { color: var(--accent); }
   ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.1rem; margin: 0; padding: 0; }
   ul a { color: var(--muted); }
-  ul a:hover { color: var(--text); text-decoration: none; }
+  ul a[aria-current='page'], ul a:hover { color: var(--text); text-decoration: none; }
 </style>

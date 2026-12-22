@@ -4,8 +4,8 @@
 export const profile = {
   name: 'George Thomas',
   headline: 'IT infrastructure and ERP service management',
-  location: 'United Arab Emirates',
-  intro: "This site runs on AWS, and I'll add projects here as I build them.",
+  location: 'Sharjah, UAE',
+  intro: 'This is my website, and it runs entirely on AWS.',
   about: [
     'I have spent 13 years keeping business systems running: first in enterprise support at Hewlett-Packard, then for more than ten years with an ERP partner in Dubai, where I moved from customer service to IT and ERP service management consultant.',
     'My work sits where infrastructure meets the business. I build Windows servers, set up SQL Server on-premises and on AWS, connect point-of-sale systems to the ERP, and trace a problem to its root cause rather than patching the symptom. I also train the people who use these systems and write the procedures they follow.',

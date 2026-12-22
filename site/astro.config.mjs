@@ -29,7 +29,5 @@ export default defineConfig({
   // Every page becomes /page/index.html, which S3 + CloudFront serve cleanly.
   build: { format: 'directory' },
   trailingSlash: 'ignore',
-  // The old /portfolio page now lives on the homepage.
-  redirects: { '/portfolio': '/#experience' },
   integrations: [optionalSections],
 });
