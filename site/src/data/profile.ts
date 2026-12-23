@@ -16,8 +16,9 @@ export const profile = {
 
 export const contact = {
   // Fill these in to show them on the site; leave as null to hide.
-  email: null as string | null,
-  linkedin: null as string | null,
+  email: 'georgethomas985@gmail.com' as string | null,
+  phone: '+971 50 596 8054' as string | null,
+  linkedin: 'https://www.linkedin.com/in/georgethomas985' as string | null,
   github: 'https://github.com/byteatebitsdev',
 };
 
